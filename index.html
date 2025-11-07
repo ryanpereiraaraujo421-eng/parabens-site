@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabéns Especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+       
+       body {
+    background: linear-gradient(to bottom, #8B4513, #D2691E, #F4A460);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #5D4037;
+    overflow-y: auto; /* ✅ permite rolar para baixo */
+    position: relative;
+    padding: 40px 0; /* dá espaço para respirar */
+}
+
+        
+        .container {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            margin: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            color: #5D4037;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 25px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #8B4513;
+        }
+        
+        .mensagem-especial {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s;
+            border-left: 4px solid #8B4513;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .botao-especial {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+        }
+        
+        .botao-especial:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #A0522D, #8B4513);
+        }
+        
+        .controles {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(93, 64, 55, 0.7);
+        }
+        
+        /* Folhas secas animadas */
+        .folhas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .folha {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            animation: cair linear infinite;
+        }
+        
+        /* Folha 1 - Formato de bordo */
+        .folha-1 {
+            width: 40px;
+            height: 40px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%238B4513" d="M50,10 C70,5 90,20 90,40 C90,70 70,90 50,85 C30,90 10,70 10,40 C10,20 30,5 50,10 Z" /></svg>');
+        }
+        
+        /* Folha 2 - Formato de carvalho */
+        .folha-2 {
+            width: 45px;
+            height: 45px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23A0522D" d="M50,5 C65,2 85,10 88,25 C95,45 85,70 70,80 C55,90 35,85 25,70 C15,55 20,35 30,25 C35,15 45,8 50,5 Z" /></svg>');
+        }
+        
+        /* Folha 3 - Formato de bétula */
+        .folha-3 {
+            width: 35px;
+            height: 35px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23D2691E" d="M50,8 C60,5 75,10 80,20 C88,35 82,55 70,65 C58,75 42,75 30,65 C18,55 12,35 20,20 C25,10 40,5 50,8 Z" /></svg>');
+        }
+        
+        /* Folha 4 - Formato de plátano */
+        .folha-4 {
+            width: 50px;
+            height: 50px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23CD853F" d="M50,5 C65,2 80,8 85,18 C92,30 90,50 80,65 C70,80 50,88 30,80 C20,75 10,60 8,45 C5,30 10,15 20,8 C30,2 45,5 50,5 Z" /></svg>');
+        }
+        
+        /* Folha 5 - Formato de acer */
+        .folha-5 {
+            width: 42px;
+            height: 42px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23A52A2A" d="M50,10 C60,5 75,8 80,18 C85,28 83,40 78,50 C73,60 65,70 55,75 C45,80 35,78 25,73 C15,68 8,58 5,48 C2,38 5,25 12,18 C20,10 35,8 50,10 Z" /></svg>');
+        }
+        
+        @keyframes cair {
+            0% {
+                transform: translateX(-100px) translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateX(100vw) translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Efeito de vento */
+        .vento {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .linha-vento {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: vento linear infinite;
+        }
+        
+        @keyframes vento {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsividade */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message, .mensagem-especial {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .botao-especial {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos de fundo -->
+    <div class="folhas-container" id="folhasContainer"></div>
+    <div class="vento" id="vento"></div>
+    
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <h1>🎉 Parabéns Aninha🎉</h1>
+        <div class="message">
+            <p>💫 Que sua vida seja como o vento: leve, cheio de transformações e beleza passageira.</p>
+            <br>
+            <p>✨ Assim como as folhas secas dançam no ar, que cada momento seu seja especial!</p>
+            <br>
+            <p>💖 Cada conquista sua inspira quem te conhece. Que a vida continue te recompensando com sucesso, amor e felicidade, porque você merece tudo isso e muito mais! </p>
+        </div>
+        
+        <button class="botao-especial" onclick="mostrarMensagem()">Clique Aqui</button>
+        
+        <div id="mensagemEspecial" class="mensagem-especial">
+            <p>Parabéns por mais um ano de vida! Esse é meu jeito de demostra minha felicidade por você.</p>
+            <p>e que cada folha que caia represente um momento especial na sua vida.</p>
+            <p>Você merece toda a felicidade do mundo! 🍂</p>
+        </div>
+        
+
+        <div class="controles">
+            <button onclick="toggleMusica()" id="botaoMusica">
+                <span id="iconeMusica">🔊</span> <span id="textoMusica">Tocar Música</span>
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>Feito com carinho para você! 🍁</p>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <!-- A música será carregada via JavaScript para funcionar em dispositivos móveis -->
+    </audio>
+
+    <script>
+        // Criar folhas secas caindo
+        function criarFolhas() {
+            const folhasContainer = document.getElementById('folhasContainer');
+            const numFolhas = 30;
+            
+            for (let i = 0; i < numFolhas; i++) {
+                const folha = document.createElement('div');
+                
+                // Tipo de folha aleatório
+                const tipoFolha = Math.floor(Math.random() * 5) + 1;
+                folha.classList.add('folha', `folha-${tipoFolha}`);
+                
+                // Posição e duração aleatórias
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 15 + Math.random() * 25;
+                
+                folha.style.left = left + 'vw';
+                folha.style.animationDelay = delay + 's';
+                folha.style.animationDuration = duration + 's';
+                
+                folhasContainer.appendChild(folha);
+            }
+        }
+        
+        // Criar efeito de vento
+        function criarVento() {
+            const vento = document.getElementById('vento');
+            const numLinhas = 10;
+            
+            for (let i = 0; i < numLinhas; i++) {
+                const linha = document.createElement('div');
+                linha.classList.add('linha-vento');
+                
+                // Posição e duração aleatórias
+                const top = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = 5 + Math.random() * 10;
+                const width = 100 + Math.random() * 200;
+                
+                linha.style.top = top + 'vh';
+                linha.style.animationDelay = delay + 's';
+                linha.style.animationDuration = duration + 's';
+                linha.style.width = width + 'px';
+                
+                vento.appendChild(linha);
+            }
+        }
+        
+        // Controle de música
+        const musica = document.getElementById('musica');
+        const botaoMusica = document.getElementById('botaoMusica');
+        const iconeMusica = document.getElementById('iconeMusica');
+        const textoMusica = document.getElementById('textoMusica');
+        
+        let musicaTocando = false;
+        let musicaCarregada = false;
+        
+        // Carregar a música
+        function carregarMusica() {
+            if (!musicaCarregada) {
+                // Esta é uma URL de exemplo com uma música tranquila de vento
+                // Substitua por uma URL da sua escolha
+                musica.src = "https://files.catbox.moe/r456o1.mp3";
+                musica.volume = 0.3;
+                musicaCarregada = true;
+            }
+        }
+        
+        function toggleMusica() {
+            if (!musicaCarregada) {
+                carregarMusica();
+            }
+            
+            if (musicaTocando) {
+                musica.pause();
+                iconeMusica.textContent = "🔇";
+                textoMusica.textContent = "Tocar Música";
+                musicaTocando = false;
+            } else {
+                // Em dispositivos móveis, precisamos de uma interação do usuário
+                // para reproduzir áudio
+                musica.play().then(() => {
+                    iconeMusica.textContent = "🔊";
+                    textoMusica.textContent = "Pausar Música";
+                    musicaTocando = true;
+                }).catch(error => {
+                    console.log("Erro ao reproduzir música: ", error);
+                    alert("Para ouvir a música, toque no botão novamente. Em alguns celulares é necessário interagir duas vezes.");
+                });
+            }
+        }
+        
+        // Mostrar mensagem especial
+        function mostrarMensagem() {
+            const mensagem = document.getElementById('mensagemEspecial');
+            mensagem.style.display = 'block';
+            
+            // Efeito de folhas extras
+            for (let i = 0; i < 20; i++) {
+                criarFolhaExtra();
+            }
+        }
+        
+        // Criar folhas extras ao clicar no botão
+        function criarFolhaExtra() {
+            const folhasContainer = document.getElementById('folhasContainer');
+            const folha = document.createElement('div');
+            
+            // Tipo de folha aleatório
+            const tipoFolha = Math.floor(Math.random() * 5) + 1;
+            folha.classList.add('folha', `folha-${tipoFolha}`);
+            
+            // Posição e duração aleatórias
+            const left = Math.random() * 100;
+            const duration = 5 + Math.random() * 10;
+            
+            folha.style.left = left + 'vw';
+            folha.style.animationDuration = duration + 's';
+            
+            folhasContainer.appendChild(folha);
+            
+            // Remover após a animação
+            setTimeout(() => {
+                folha.remove();
+            }, duration * 1000);
+        }
+        
+        // Inicializar
+        window.onload = function() {
+            criarFolhas();
+            criarVento();
+            
+            // Em dispositivos móveis, pré-carregamos a música mas não iniciamos automaticamente
+            carregarMusica();
+        };
+    </script>
+</body>
+</html>
